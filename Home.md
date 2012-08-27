@@ -35,3 +35,69 @@ To store a JSON document with a system-generated timestamp, just
     curl -XPOST -d @sample.json http://localhost:3133/testdb
 
 (storing with user-generated timestamps is a TODO item)
+
+# Querying
+
+Querying data in seriesly is generally about determining what happened
+within a given time window.  When formulating a query, there are a few
+things you need to consider:
+
+* time range
+* grouping
+* keys
+* aggregation
+
+For the quickstarters, I'm going to start an example:
+
+Example query: `http://localhost:3133/testdb/_query?from=2012&to=2013&group=3600&ptr=/data/children/0/data/num_comments&ptr=/data/children/0/data/score&ptr=/data/children/0/data/score&reducer=avg&reducer=avg&reducer=count`
+
+This asks to consider data from `2012` to `2013`, grouped by hour.  We
+pull the average `/data/children/0/data/num_comments` and both the average
+and total `/data/children/0/data/score`.  The resulting object will be
+in the following form:
+
+    {"1346050800":[1232,2675,1001]}
+
+## Query Reference
+
+Query parameters are passed in as regular URL form parameters.
+
+### Time Range
+
+Timestamps are stored in UTC in the following format:
+`2012-08-27T07:52:05.151331069Z`
+
+`from` and `to` represent starting and ending points.  You can use a
+portion of the timestamp for either of these (e.g. `2012-08`).
+
+### Grouping
+
+`group` is the number of seconds over which the data are chunked
+together.  For example, if you want the hourly aggregations, you pass
+`group=3600`.
+
+### Field Selection
+
+Field selection (the parts of the document you're interested in) is
+done by pairs of [JSON Pointer][jp] references and reducer function
+names.  You specify as many pointers as you want as `ptr` params, but
+each one *MUST* have a corresponding `reducer` specified.
+
+Example:
+
+`ptr=/some/sub/field&reducer=avg`
+
+### Available Reducers
+
+* `any` - pull an arbitrary value from the group
+* `count` - the number of non-null values in the group
+* `sum` - the sum of numeric values from the group
+* `sumsq` - the sum of the squares of the numeric values from the
+  group
+* `max` - the maximum numeric value in the group
+* `min` - the minimum numeric value in the group
+* `avg` - the average numeric value in the group (considering only
+  numeric values in the count)
+* `identity` - the entire group verbatim
+
+[jp]: http://tools.ietf.org/html/draft-pbryan-zyp-json-pointer
