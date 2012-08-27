@@ -100,4 +100,4 @@ Example:
   numeric values in the count)
 * `identity` - the entire group verbatim
 
-[jp]: http://tools.ietf.org/html/draft-pbryan-zyp-json-pointer
+[jp]: http://tools.ietf.org/html/draft-ietf-appsawg-json-pointer-03
