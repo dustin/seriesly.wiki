@@ -39,7 +39,7 @@ To store a JSON document with a system-generated timestamp, just
 If you perform the same post as above, but add a `ts` parameter to the
 URL, e.g.:
 
-    curl -d@/tmp/test1.json http://localhost:3133/t'?ts=1346189075374651880'
+    curl -d@/tmp/test1.json 'http://localhost:3133/t?ts=1346189075374651880'
 
 the document will be stored with your user-specified timestamp.
 Several input formats are available.  All of the following will be
