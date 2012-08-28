@@ -34,7 +34,35 @@ To store a JSON document with a system-generated timestamp, just
 
     curl -XPOST -d @sample.json http://localhost:3133/testdb
 
-(storing with user-generated timestamps is a TODO item)
+## User-Specified Timestamps
+
+If you perform the same post as above, but add a `ts` parameter to the
+URL, e.g.:
+
+    curl -d@/tmp/test1.json http://localhost:3133/t'?ts=1346189075374651880'
+
+the document will be stored with your user-specified timestamp.
+Several input formats are available.  All of the following will be
+stored with the same key (± resolution as specified):
+
+### Nanosecond Granularity
+
+* `1346189075374651880` - nanoseconds since 1970-1-1
+* `2012-08-28T21:24:35.37465188Z` - RFC3339
+
+### Millisecond Granularity
+
+* `1346189075374` - milliseconds since 1970-1-1, common in java
+
+### Second Granularity
+
+* `1346189075` - seconds since 1970-1-1, common in unix
+* `2012-08-28T21:24:35Z` - RFC3339
+* `Tue, 28 Aug 2012 21:24:35 +0000` - RFC1123 + numeric timezone
+* `Tue, 28 Aug 2012 21:24:35 UTC` RFC1123
+* `Tue Aug 28 21:24:35 UTC 2012` - Unix date
+* `Tue Aug 28 21:24:35 2012` - ansi C timestamp
+* `Tue Aug 28 21:24:35 +0000 2012` - ruby datestamp
 
 # Querying
 
