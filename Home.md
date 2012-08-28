@@ -100,4 +100,15 @@ Example:
   numeric values in the count)
 * `identity` - the entire group verbatim
 
+## Example
+
+Here's a sort of visual example of how querying works.  For this
+query, I've asked for the `count` of `/a`, the `avg` of `/c/e` and
+the `min` of `/b/2` grouped in 5 minute windows (`300` seconds).
+
+[[serieslyquery.png]]
+
+(The observant reader will also note that I had a typo when entering π
+into the JSON examples but was too lazy to redraw them)
+
 [jp]: http://tools.ietf.org/html/draft-ietf-appsawg-json-pointer-03
