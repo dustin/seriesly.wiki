@@ -108,6 +108,12 @@ the `min` of `/b/2` grouped in 5 minute windows (`300` seconds).
 
 [[serieslyquery.png]]
 
+The key in the result does not represent the actual key that will be
+omitted.  I used a human-readable time representation for illustration
+purposes only.  Had this been an actual query, the timestamps would've
+all been absolute and emitted as the number of seconds since UNIX
+epoch.
+
 (The observant reader will also note that I had a typo when entering π
 into the JSON examples but was too lazy to redraw them)
 
