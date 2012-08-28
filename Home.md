@@ -47,8 +47,8 @@ stored with the same key (± resolution as specified):
 
 ### Nanosecond Granularity
 
+* `2012-08-28T21:24:35.37465188Z` - RFC3339 (this is the canonical format)
 * `1346189075374651880` - nanoseconds since 1970-1-1
-* `2012-08-28T21:24:35.37465188Z` - RFC3339
 
 ### Millisecond Granularity
 
