@@ -114,7 +114,4 @@ purposes only.  Had this been an actual query, the timestamps would've
 all been absolute and emitted as the number of seconds since UNIX
 epoch.
 
-(The observant reader will also note that I had a typo when entering π
-into the JSON examples but was too lazy to redraw them)
-
 [jp]: http://tools.ietf.org/html/draft-ietf-appsawg-json-pointer-03
