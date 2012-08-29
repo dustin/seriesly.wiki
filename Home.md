@@ -64,6 +64,41 @@ stored with the same key (± resolution as specified):
 * `Tue Aug 28 21:24:35 2012` - ansi C timestamp
 * `Tue Aug 28 21:24:35 +0000 2012` - ruby datestamp
 
+## Other Timestamp Formats
+
+These formats are also available for posting data, but are generally
+more useful for querying.
+
+### Minute Granularity
+
+* `2012-08-28T21:24`
+
+This will be considered the same as `2012-08-28T21:24:00Z`
+
+### Hour Granularity
+
+* `2012-08-28T21`
+
+This will be considered the same as `2012-08-28T21:00:00Z`
+
+### Day Granularity
+
+* `2012-08-28`
+
+This will be considered the same as `2012-08-28T00:00:00Z`
+
+### Month Granularity
+
+* `2012-08`
+
+This will be considered the same as `2012-08-01T00:00:00Z`
+
+### Year Granularity
+
+* `2012`
+
+This will be considered the same as `2012-01-01T00:00:00Z`
+
 # Querying
 
 Querying data in seriesly is generally about determining what happened
@@ -95,8 +130,10 @@ Query parameters are passed in as regular URL form parameters.
 Timestamps are stored in UTC in the following format:
 `2012-08-27T07:52:05.151331069Z`
 
-`from` and `to` represent starting and ending points.  You can use a
-portion of the timestamp for either of these (e.g. `2012-08`).
+`from` and `to` represent starting and ending points.  You can use any
+time format acceptable for storing samples for querying
+(e.g. `1346189075374651880` for nanosecond granularity epoch time or
+`2012` to indicate the start of the year 2012).
 
 ### Grouping
 
