@@ -112,14 +112,14 @@ things you need to consider:
 
 For the quickstarters, I'm going to start an example:
 
-Example query: `http://localhost:3133/testdb/_query?from=2012&to=2013&group=3600&ptr=/data/children/0/data/num_comments&ptr=/data/children/0/data/score&ptr=/data/children/0/data/score&reducer=avg&reducer=avg&reducer=count`
+Example query: `http://localhost:3133/testdb/_query?from=2012&to=2013&group=3600000&ptr=/data/children/0/data/num_comments&ptr=/data/children/0/data/score&ptr=/data/children/0/data/score&reducer=avg&reducer=avg&reducer=count`
 
 This asks to consider data from `2012` to `2013`, grouped by hour.  We
 pull the average `/data/children/0/data/num_comments` and both the average
 and total `/data/children/0/data/score`.  The resulting object will be
 in the following form:
 
-    {"1346050800":[1232,2675,1001]}
+    {"1346050800000":[1232,2675,1001]}
 
 ## Query Reference
 
@@ -137,9 +137,9 @@ time format acceptable for storing samples for querying
 
 ### Grouping
 
-`group` is the number of seconds over which the data are chunked
+`group` is the number of milliseconds over which the data are chunked
 together.  For example, if you want the hourly aggregations, you pass
-`group=3600`.
+`group=3600000`.
 
 ### Field Selection
 
