@@ -19,14 +19,6 @@ yields
 
     ["dbname"]
 
-
-## Deleting a Database
-
-`DELETE /dbname` will delete the `dbname` database.  Example using
-curl:
-
-    curl -XDELETE http://localhost:3133/dbname
-
 ## Compacting a Database
 
 `POST /dbname/_compact` will clean up extra space in `dbname`.
@@ -42,6 +34,13 @@ does work in a (mostly) non-blocking way.  If you exceed a database's
 blocking.  If you feel that this may affect you, adjust `maxOpQueue`
 appropriately and/or compact during a low period.  Queries will never
 be blocked.
+
+## Deleting a Database
+
+`DELETE /dbname` will delete the `dbname` database.  Example using
+curl:
+
+    curl -XDELETE http://localhost:3133/dbname
 
 # Storing Data
 
