@@ -194,4 +194,15 @@ purposes only.  Had this been an actual query, the timestamps would've
 all been absolute and emitted as the number of seconds since UNIX
 epoch.
 
+## Retrieving Raw Docs
+
+### Bulk
+
+Although often not required, you can retrieve all of a range of docs
+using the `GET /dbname/_all`.  This takes a `from` and a `to`
+parameter as described in query above.
+
+The results come back as a single object with the key as the timestamp
+and the value as stored.
+
 [jp]: http://tools.ietf.org/html/draft-ietf-appsawg-json-pointer-03
