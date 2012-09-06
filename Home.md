@@ -27,6 +27,21 @@ curl:
 
     curl -XDELETE http://localhost:3133/dbname
 
+## Compacting a Database
+
+`POST /dbname/_compact` will clean up extra space in `dbname`.
+There's currently no way to tell when you *should* do this, or how
+much you should expect to gain from it.  However, online compaction
+does work in a (mostly) non-blocking way.  If you exceed a database's
+`maxOpQueue` during compaction, writes to that database will begin
+blocking.  If you feel that this may affect you, adjust `maxOpQueue`
+appropriately and/or compact during a low period.  Queries will never
+be blocked.
+
+Example using curl:
+
+    curl -XPOST http://localhost:3133/dbname/_compact
+
 # Storing Data
 
 To store a JSON document with a system-generated timestamp, just
