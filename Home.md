@@ -196,6 +196,16 @@ epoch.
 
 ## Retrieving Raw Docs
 
+### Individual
+
+If you know an individual document to retrieve, you can ask for it by
+its single authoritative key.  e.g.
+
+```
+% curl http://localhost:3133/1013A51E00000035/2005-07-10T02:38:46Z
+{"r": 24.06}
+```
+
 ### Bulk
 
 Although often not required, you can retrieve all of a range of docs
