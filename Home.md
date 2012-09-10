@@ -178,6 +178,9 @@ Example:
 * `min` - the minimum numeric value in the group
 * `avg` - the average numeric value in the group (considering only
   numeric values in the count)
+* `c_min` - minimum per-second rate of a counter stat
+* `c_avg` - avg per-second rate of a counter stat
+* `c_max` - max per-second rate of a counter stat
 * `identity` - the entire group verbatim
 
 ## Example
