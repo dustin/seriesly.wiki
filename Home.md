@@ -167,6 +167,17 @@ Example:
 
 `ptr=/some/sub/field&reducer=avg`
 
+### Document Filtering
+
+Documents can be filtered on an exact string match of a field by
+specifying a filter key (jsonpointer) as `f` with a corresponding
+value of `fv`.  Multiple `f` and `fv` pairs may be specified and
+documents will match when all filters are satisfied.
+
+Example:
+
+`f=/some/field&fv=important`
+
 ### Available Reducers
 
 * `any` - pull an arbitrary value from the group
