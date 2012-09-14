@@ -19,6 +19,27 @@ yields
 
     ["dbname"]
 
+## DB Info
+
+`GET /dbname` will give you some info about the database.
+
+Example using curl:
+
+    curl http://localhost:3133/dbname
+
+should produce the following output:
+
+```
+{"deleted_count":0,
+ "doc_count":3329786,
+ "header_pos":750080000,
+ "last_seq":3329788,
+ "space_used":210578761}
+```
+
+In the above case, you'll notice that `header_pos` is way beyond
+`space_used`, indicating this database may benefit from compaction.
+
 ## Compacting a Database
 
 `POST /dbname/_compact` will clean up extra space in `dbname`.
@@ -27,13 +48,11 @@ Example using curl:
 
     curl -XPOST http://localhost:3133/dbname/_compact
 
-There's currently no way to tell when you *should* do this, or how
-much you should expect to gain from it.  However, online compaction
-does work in a (mostly) non-blocking way.  If you exceed a database's
-`maxOpQueue` during compaction, writes to that database will begin
-blocking.  If you feel that this may affect you, adjust `maxOpQueue`
-appropriately and/or compact during a low period.  Queries will never
-be blocked.
+Online compaction works in a (mostly) non-blocking way.  If you exceed
+a database's `maxOpQueue` during compaction, writes to that database
+will begin blocking.  If you feel that this may affect you, adjust
+`maxOpQueue` appropriately and/or compact during a low period.
+Queries will never be blocked.
 
 ## Deleting a Database
 
