@@ -7,7 +7,7 @@ describes the current protocol.
 
 `PUT /dbname` will create the `dbname` database.  Example using curl:
 
-    curl -XPUT http://localhost:3133/dbname
+    curl -X PUT http://localhost:3133/dbname
 
 ## Listing Databases
 
@@ -46,7 +46,7 @@ In the above case, you'll notice that `header_pos` is way beyond
 
 Example using curl:
 
-    curl -XPOST http://localhost:3133/dbname/_compact
+    curl -X POST http://localhost:3133/dbname/_compact
 
 Online compaction works in a (mostly) non-blocking way.  If you exceed
 a database's `maxOpQueue` during compaction, writes to that database
@@ -59,14 +59,14 @@ Queries will never be blocked.
 `DELETE /dbname` will delete the `dbname` database.  Example using
 curl:
 
-    curl -XDELETE http://localhost:3133/dbname
+    curl -X DELETE http://localhost:3133/dbname
 
 # Storing Data
 
 To store a JSON document with a system-generated timestamp, just
 `POST` to `/dbname`.  Example:
 
-    curl -XPOST -d @sample.json http://localhost:3133/testdb
+    curl -X POST -d @sample.json http://localhost:3133/testdb
 
 ## User-Specified Timestamps
 
