@@ -1,6 +1,6 @@
 Seriesly has to main depedencies, golang tip and Couchstore.
 
-## golang 
+## golang
 
 Seriesly is developed against golang tip branch, in order to build:
 
@@ -24,7 +24,7 @@ $ cd couchbase
 $ ./config/autorun.sh
 $ ./configure
 $ make
-$ sudo make install 
+$ sudo make install
 # Add this to your bash.rc or zsh.rc
 $ export LD_LIBRARY_PATH=/usr/local/lib/
 ```
