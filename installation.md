@@ -1,8 +1,15 @@
-Seriesly has to main depedencies, golang tip and Couchstore.
+Seriesly has two main depedencies, [go][golang] and Couchstore.
 
-## golang
+## go
 
-Seriesly is developed against golang tip branch, in order to build:
+Seriesly is developed against go tip, but if it doesn't work on an
+older version, please file a bug.
+
+If you use homebrew or similar:
+
+    brew install go
+
+Otherwise, you can build from tip:
 
 ```bash
 $ hg clone -u release https://code.google.com/p/go
@@ -11,7 +18,7 @@ $ cd src
 $ ./all.bash
 ```
 
-Make sure to add the bin folder under golang checkout to the PATH.
+Make sure to add the bin folder under go checkout to the PATH.
 
 ## Couchstore
 
@@ -33,8 +40,9 @@ $ export LD_LIBRARY_PATH=/usr/local/lib/
 
 Building Seriesly from source is easy:
 
-```bash
-$ git://github.com/dustin/seriesly.git
-$ go get
-$ go build
-```
+    $ go get github.com/dustin/seriesly
+
+This should place a `seriesly` binary in your path (wherever `$GOPATH`
+points, or in go's bin directory).
+
+[golang]: http://golang.org/
