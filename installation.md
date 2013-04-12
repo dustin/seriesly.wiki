@@ -26,7 +26,10 @@ The following is how to install Couchstore on Ubuntu/Debian based systems:
 
 ```bash
 $ git clone git://github.com/couchbase/couchstore.git
+# Ubuntu/Debian
 $ sudo aptitude install libsnappy g++ libtool automake liblua5.1-0
+# Fedora/RHEL/CentOS
+$ sudo yum install snappy-devel g++ libtool automake lua-devel icu-devel v8-devel
 $ cd couchbase
 $ ./config/autorun.sh
 $ ./configure
