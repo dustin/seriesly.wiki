@@ -29,7 +29,7 @@ $ git clone git://github.com/couchbase/couchstore.git
 # Ubuntu/Debian
 $ sudo aptitude install libsnappy g++ libtool automake liblua5.1-0
 # Fedora/RHEL/CentOS
-$ sudo yum install snappy-devel gcc-c++ libtool automake lua-devel icu-devel v8-devel
+$ sudo yum install snappy-devel gcc-c++ libtool automake lua-devel libicu-devel v8-devel
 $ cd couchbase
 $ ./config/autorun.sh
 $ ./configure
