@@ -20,24 +20,7 @@ $ ./all.bash
 
 Make sure to add the bin folder under go checkout to the PATH.
 
-## Couchstore
-
-The following is how to install Couchstore on Ubuntu/Debian based systems:
-
-```bash
-$ git clone git://github.com/couchbase/couchstore.git
-# Ubuntu/Debian
-$ sudo aptitude install libsnappy g++ libtool automake liblua5.1-0
-# Fedora/RHEL/CentOS
-$ sudo yum install snappy-devel gcc-c++ libtool automake lua-devel libicu-devel v8-devel
-$ cd couchbase
-$ ./config/autorun.sh
-$ ./configure
-$ make
-$ sudo make install
-# Add this to your bash.rc or zsh.rc
-$ export LD_LIBRARY_PATH=/usr/local/lib/
-```
+Couchstore is no longer a dependency.
 
 ## Seriesly
 
