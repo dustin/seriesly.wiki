@@ -1,4 +1,4 @@
-Seriesly has two main depedencies, [go][golang] and Couchstore.
+Seriesly has one depedency, [go][golang].
 
 ## go
 
@@ -19,8 +19,6 @@ $ ./all.bash
 ```
 
 Make sure to add the bin folder under go checkout to the PATH.
-
-Couchstore is no longer a dependency.
 
 ## Seriesly
 
